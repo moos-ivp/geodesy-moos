@@ -471,7 +471,13 @@ bool CMOOSGeodesy::LocalGrid2LatLong(double dfEast, double dfNorth, double &dfLa
         
     //add the origin to these arc lengths
     dfLat = dfYArcDeg + GetOriginLatitude();
-       dfLon = dfXArcDeg + GetOriginLongitude();
+    dfLon = dfXArcDeg + GetOriginLongitude();
+
+    if(isnan(dfLat) || isnan(dfLon)) {
+      dfLat = 0;
+      dfLon = 0;
+      return(false);
+    }
 
     return true;
 }
@@ -525,4 +531,3 @@ bool CMOOSGeodesy::UTM2LatLong(double dfX, double dfY, double& dfLat, double& df
     
  	return true;
 }
-
